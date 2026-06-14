@@ -1,0 +1,14 @@
+Date,Description,Payer,SplitType,Amount,Currency,SplitDetails
+15-Feb-2024,February Rent,Aisha,EQUAL,20000,INR,
+02/18/2024,Groceries,Rohan,EXACT,1500,INR,"Aisha:500,Rohan:500,Priya:300,Meera:200"
+20-Feb-2024,Trip Dinner,Priya,EQUAL,50,USD,
+20-Feb-2024,Trip Dinner,Priya,EQUAL,50,USD,
+22-Feb-2024,Taxi from airport,Meera,PERCENTAGE,80,USD,"Priya:50%,Meera:50%"
+10-Mar-2024,March Electricity,Rohan,EQUAL,3000,INR,
+15-Mar-2024,Priya paid Meera back,Priya,EQUAL,500,INR,
+28-Mar-2024,Refund for damaged item,Aisha,EQUAL,-200,INR,
+05-Apr-2024,Pizza Dinner,Rohan,EQUAL,1200,INR,
+05-Apr-2024,Pizza Dinner, aisha ,EQUAL,1500,INR,
+20-Apr-2024,New Toaster,,EQUAL,1000,INR,
+02-May-2024,May Rent,Sam,EQUAL,Rs. 20000,INR,
+15-May-2024,Internet Bill,Priya,EQUAL,1500,INR,

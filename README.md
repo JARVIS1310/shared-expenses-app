@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Shared Expenses App
 
-## Getting Started
+This is a Next.js full-stack application built to manage shared flatmate expenses, specifically designed to ingest and sanitize the problematic `expenses_export.csv` dataset.
 
-First, run the development server:
+## Features
+- **CSV Anomaly Engine**: Parses expenses, detects duplicates, standardizes currencies, sanitizes whitespaces, and isolates missing payers/invalid data into a Quarantine Queue.
+- **Time-Bound Balances**: Automatically excludes inactive flatmates (like Sam in March, or Meera in May) from EQUAL expense splits based on their `joinedAt` and `leftAt` timestamps.
+- **Multi-Currency**: Converts USD trip expenses to INR.
+- **Granular Transparency**: Every balance includes an exact array of the specific expenses and splits that led to the final number.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Setup Instructions
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+1. **Prerequisites**: Ensure you have Node.js and npm installed.
+2. **Install Dependencies**:
+   ```bash
+   npm install
+   ```
+3. **Database Setup**:
+   The app uses SQLite for a portable relational database. Generate the Prisma client and push the schema:
+   ```bash
+   npx prisma generate
+   npx prisma db push
+   ```
+4. **Seed the Database**:
+   Inject the flatmates (Aisha, Rohan, Priya, Meera, Sam) and their move-in/move-out timelines:
+   ```bash
+   npx tsx prisma/seed.ts
+   ```
+5. **Run the Application**:
+   ```bash
+   npm run dev
+   ```
+6. **Testing the Importer**:
+   You can place `expenses_export.csv` into the root directory. The backend logic in `src/lib/importer.ts` and `src/lib/balanceEngine.ts` will parse the anomalies and log them.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deliverables Checklist
+- [x] GitHub repository folder (Current directory)
+- [x] README.md
+- [x] SCOPE.md (Database Schema & Anomaly Log)
+- [x] DECISIONS.md (Decision Log)
+- [x] AI_USAGE.md (AI Tools and Corrections)
+- [x] Import Engine / Balance Engine source code

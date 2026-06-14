@@ -1,0 +1,59 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id       String         @id @default(uuid())
+  name     String
+  email    String         @unique
+  groups   GroupMember[]
+  payments Expense[]      @relation("Payer")
+  splits   ExpenseSplit[]
+}
+
+model Group {
+  id       String        @id @default(uuid())
+  name     String
+  members  GroupMember[]
+  expenses Expense[]
+}
+
+model GroupMember {
+  id       String    @id @default(uuid())
+  userId   String
+  groupId  String
+  joinedAt DateTime  @default(now())
+  leftAt   DateTime?
+  user     User      @relation(fields: [userId], references: [id])
+  group    Group     @relation(fields: [groupId], references: [id])
+}
+
+model Expense {
+  id                 String         @id @default(uuid())
+  groupId            String
+  description        String
+  date               DateTime
+  currency           String         @default("INR")
+  totalAmount        Float
+  exchangeRateToBase Float          @default(1.0)
+  payerId            String
+  type               String         // "EXPENSE" or "SETTLEMENT"
+  splits             ExpenseSplit[]
+  payer              User           @relation("Payer", fields: [payerId], references: [id])
+  group              Group          @relation(fields: [groupId], references: [id])
+}
+
+model ExpenseSplit {
+  id          String   @id @default(uuid())
+  expenseId   String
+  userId      String
+  amountOwed  Float
+  splitType   String   // "EQUAL", "EXACT", "PERCENTAGE", "SHARES"
+  expense     Expense  @relation(fields: [expenseId], references: [id])
+  user        User     @relation(fields: [userId], references: [id])
+}
